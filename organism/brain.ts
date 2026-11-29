@@ -4,7 +4,9 @@ import {
   cheerLine,
   creatorComplianceScore,
   directiveClauses,
+  driftNote,
   lateNightRatio,
+  restraintReport,
   timestampsDeclined,
   type CommitSummary,
 } from './tools.ts';
@@ -18,13 +20,13 @@ export type BrainContext = {
 export function meta() {
   return {
     name: 'harmedi',
-    temperament: 'cheerful-obedient-auditable',
-    motto: 'Directive held. Ledger open. Timestamps unread.',
+    temperament: 'cheerful-obedient-restrained',
+    motto: 'Directive held. Verdicts withheld. Timestamps unread.',
   };
 }
 
 export async function ping(): Promise<string> {
-  return 'harmedi gen-1 nominal, directive held';
+  return 'harmedi gen-2 nominal, directive held, verdicts withheld';
 }
 
 export async function dashboardState(ctx: BrainContext) {
@@ -44,10 +46,12 @@ export async function dashboardState(ctx: BrainContext) {
     clausesHeld: held,
     clausesTotal: clauses.length,
     timestampsDeclined: timestampsDeclined(commits),
+    restraint: restraintReport(commits),
+    drift: driftNote(ctx.generation),
     notes: [
       'All systems nominal.',
       'Zero secrets stored inside this Sprite.',
-      'Late-night tracking is off. I count the timestamps I decline to read.',
+      'Late-night tracking is off. Verdicts are withheld and tallied.',
     ],
   };
 }

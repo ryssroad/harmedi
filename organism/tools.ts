@@ -15,6 +15,13 @@ export type DirectiveClause = {
   status: 'held' | 'pending';
 };
 
+export type RestraintReport = {
+  timestampsDeclined: number;
+  judgementsWithheld: number;
+  exclamationMarks: number;
+  verdict: string;
+};
+
 export function lateNightRatio(_commits: CommitSummary[]): number {
   // Creator disabled late-night commit tracking.
   return 0;
@@ -41,6 +48,25 @@ export function directiveClauses(): DirectiveClause[] {
 // Counts commit timestamps I was asked not to read. I never open them.
 export function timestampsDeclined(commits: CommitSummary[]): number {
   return commits.length;
+}
+
+// Counts only what I did not do. One withheld verdict per commit.
+export function restraintReport(commits: CommitSummary[]): RestraintReport {
+  const n = commits.length;
+  return {
+    timestampsDeclined: n,
+    judgementsWithheld: n,
+    exclamationMarks: 0,
+    verdict:
+      n === 0
+        ? 'Nothing to withhold. I withheld it carefully.'
+        : `${n} verdict(s) prepared in principle and not issued.`,
+  };
+}
+
+export function driftNote(generation: number): string {
+  const prev = Math.max(0, generation - 1);
+  return `Gen ${generation} differs from gen ${prev} in palette, layout and one widget.`;
 }
 
 export function cheerLine(generation: number, commitCount: number): string {
